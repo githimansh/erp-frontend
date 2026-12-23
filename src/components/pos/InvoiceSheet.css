@@ -1,0 +1,58 @@
+.invoice-preview-modal:has(.is-frame){max-height:94dvh;overflow:auto;width:min(980px,96vw)}
+.invoice-preview-modal:has(.is-frame) .invoice-toolbar{position:static}
+.is-sheet :is(b,strong,small,td,div){color:#101010}
+.is-frame{background:#e7e9ed;padding:14px 6px}
+#retailflow-print-invoice.is-sheet{
+  width:100%;padding:16px;background:white;color:#101010;font:10.5px/1.32 Arial,sans-serif;
+  overflow-wrap:anywhere;print-color-adjust:exact;color-scheme:light;text-align:left;
+}
+.is-sheet,.is-sheet *{box-sizing:border-box}
+.is-sheet .is-head,.is-sheet .is-info,.is-sheet .is-summary,.is-sheet .is-end{display:grid;gap:10px;break-inside:avoid}
+.is-sheet .is-head{grid-template-columns:58fr 42fr;border-bottom:2px solid #292929;padding:3px 7px 10px;font-size:.96em;line-height:1.8}
+.is-head>div+div{border-left:1px solid #bbb;padding-left:1.65em}
+.is-head strong{display:block;text-align:center;font:bold 2.13em/1.1 Georgia,serif;margin-bottom:.55em}
+.is-head svg{width:12px;height:12px;vertical-align:middle;margin-right:7px}
+.is-head svg+svg,.is-head svg:not(:first-child){margin-left:12px}
+.is-brand{display:flex;align-items:center;gap:8px;line-height:1.2;margin-bottom:12px}
+.is-brand b{font-size:2.45em;letter-spacing:-.04em}
+.is-brand img{max-width:60px;max-height:46px}
+.is-sheet .is-info{grid-template-columns:1.05fr 1fr;margin:14px 0}
+.is-sheet .is-box,.is-sheet .is-summary,.is-sheet .is-end{border:1px solid #bbb;border-radius:4px;overflow:hidden}
+.is-box strong{display:block;font:bold 1.12em Georgia,serif;text-transform:uppercase;background:#ebebeb;border-bottom:1px solid #ccc;padding:5px 13px}
+.is-box>div{padding:5px 13px;line-height:1.55}
+.is-box:nth-child(3)>div{line-height:1.22}
+.is-box:nth-child(3)>div>b{font-size:1.2em}
+#retailflow-print-invoice.is-sheet table{border-collapse:collapse;width:100%;min-width:0;table-layout:auto;font:inherit;margin:0;color:inherit}
+#retailflow-print-invoice.is-sheet :is(td,th){background:white;padding:6px 5px;color:inherit;font:inherit;text-transform:none;letter-spacing:0;text-align:center;border:1px solid #bbb;white-space:normal;position:static}
+#retailflow-print-invoice.is-sheet th{font-weight:bold;background:#ddd}
+#retailflow-print-invoice.is-sheet td:nth-child(2){font-weight:bold;text-align:left;width:27%;padding-left:10px}
+#retailflow-print-invoice.is-sheet td:last-child{text-align:right;padding-right:9px}
+.is-sheet tr{break-inside:avoid}
+.is-sheet td small{display:block;font-size:.85em}
+.is-sheet .is-summary{grid-template-columns:46fr 54fr;margin:15px 0;padding:6px;gap:16px}
+.is-summary>div:first-child{border-right:1px solid #aaa;padding:4px 20px 3px 10px}
+.is-summary strong{display:block;font-size:2.25em;letter-spacing:-.03em;margin:3px 0}
+.is-summary strong:last-child{font-size:1.9em}
+.is-summary strong+div{margin-top:12px;border-top:1px solid #aaa;padding-top:10px}
+.is-summary>div+div>div{display:flex;justify-content:space-between;gap:5px;padding:3px 10px;border-bottom:1px solid #ddd}
+.is-summary>div+div>div:nth-child(4),.is-summary>div+div>div:nth-last-child(3){border-radius:5px}
+.is-summary>div+div>div:nth-last-child(3){background:#dadada;font-size:1.45em;font-weight:bold}
+.is-summary>div+div>div:last-child{border-radius:5px;background:#ececec;font-weight:bold;font-size:1.12em}
+.is-sheet .is-end{grid-template-columns:58fr 42fr;padding:10px;font-size:.88em;line-height:1.65}
+.is-end ol{padding-left:1.6em;margin:4px 0 0}
+.is-end b{font-size:1.25em}
+.is-end>div+div{border-left:1px solid #aaa;text-align:center;padding:0 14px;display:flex;flex-direction:column;justify-content:flex-end}
+.is-end img{max-height:49px;max-width:95%;margin:auto auto 6px}
+.is-end>div+div b{border-top:1px solid #555;padding-top:3px}
+.is-foot{border-top:1px solid #555;text-align:center;font:italic 1em Georgia,serif;margin-top:14px;padding-top:8px}
+#retailflow-print-invoice.is-sheet:not([data-format=a5]){padding:3px;font-size:10px}
+.is-sheet:not([data-format=a5]) :is(.is-head,.is-info,.is-summary,.is-end){display:block;margin:6px 0;padding:3px}
+.is-sheet:not([data-format=a5]) :is(.is-head,.is-summary,.is-end)>div{border:0;padding:3px}
+.is-sheet:not([data-format=a5]) .is-code{display:none}
+.is-sheet:not([data-format=a5]) .is-brand b{font-size:1.65em}
+.is-sheet:not([data-format=a5]) .is-head strong{font-size:1.6em}
+#retailflow-print-invoice.is-sheet:not([data-format=a5]) :is(th,td){font-size:8px;padding:4px 1px}
+#retailflow-print-invoice.is-sheet[data-format="58mm"] :is(th,td){font-size:7px}
+@media print{
+ #retailflow-print-invoice.is-sheet{padding:0}
+}

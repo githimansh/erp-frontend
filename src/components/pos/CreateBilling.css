@@ -1,0 +1,65 @@
+.cb{color:#172b4d;--pos-deep:#101b35}
+.cb .pos-intro{height:clamp(64px,5.1vw,95px)}
+.cb .pos-intro>span{width:3.1em;background:#155eef;color:white;box-shadow:0 4px 12px #155eef30}
+.cb .pos-intro>span svg{width:60%}
+.cb fieldset,.cb-fields{display:grid;gap:1.15em;min-width:0;margin:0;padding:0;border:none}
+.cb fieldset{grid-template-columns:minmax(0,59fr) minmax(0,41fr);align-items:start}
+.cb section{background:white;padding:.95em 1.4em;border-radius:14px;box-shadow:var(--pos-shadow);min-width:0;border:1px solid #e5eaf2}
+.cb-details{grid-column:1/-1}
+.cb-heading,.cb-gst,.cb-gst label,.cb-note,.cb-search,.cb-row,.cb-qty,.cb button{display:flex;align-items:center;gap:.85em}
+.cb-heading{margin-bottom:1em}
+.cb-heading>span{display:grid;place-items:center;background:#eaf1ff;color:#155eef;width:2.4em;height:2.4em;border-radius:9px;flex:none}
+.cb-heading h2{font-weight:750;font-size:1.22em;margin:0;color:#101b35}
+.cb-heading p{font-size:.94em;margin:.25em 0 0}
+.cb-heading>:last-child{margin-left:auto}
+.cb-gst{gap:2em}
+.cb label,.cb button{font-weight:650}
+.cb-gst label{gap:.45em;white-space:nowrap}
+.cb-gst input{width:15px;height:15px;margin:0;accent-color:#155eef}
+.cb-fields{grid-template-columns:repeat(3,minmax(0,1fr));gap:.68em 1.55em}
+.cb-wide{grid-column:span 2}
+.cb-fields span,.cb-search{position:relative;display:block;margin-top:.28em}
+.cb-fields svg,.cb-search>svg{position:absolute;left:10px;top:8px;pointer-events:none}
+.cb :is(input:not([type=radio]),select,textarea){display:block;background:white;width:100%;min-width:0;min-height:max(30px,2.6em);height:auto;padding:.53em 10px .53em 34px;font:400 1em/1.3 "Segoe UI",sans-serif;color:#172b4d;border:1px solid #cfdaf0;border-radius:8px}
+.cb textarea{resize:vertical}
+.cb :is(input,select,textarea):focus{outline:2px solid #155eef66}
+.cb small{display:none;color:#bd1833;margin-top:3px;font-size:.95em}
+.cb input:invalid:not(:placeholder-shown)+small{display:block}
+.cb input:invalid:not(:placeholder-shown){border-color:#dc2626}
+.cb-note,.cb-total{background:#eaf1ff;border-radius:7px;color:#103b98;padding:.7em 1em;margin-top:.85em}
+.cb button{background:#eaf1ff;color:#114ed4;justify-content:center;padding:.56em .9em;border:0;border-radius:7px;gap:.55em;cursor:pointer;font-weight:650;transition:filter .15s}
+.cb button:hover:enabled{filter:brightness(.94)}
+.cb button:disabled{cursor:not-allowed;opacity:.73}
+.cb .cb-primary{background:#155eef;color:white;box-shadow:0 3px 8px #155eef24}
+.cb .cb-remove{color:#bd132c;background:#ffeaf0}
+.cb-search{display:flex;margin-bottom:1em}
+.cb-list{max-height:56vh;overflow:auto;border-radius:8px}
+.cb-product{display:grid;grid-template-columns:2.1fr 1fr 1fr .9fr .74fr;align-items:center;border-bottom:1px solid #e5eaf2;padding:.7em .8em;gap:.55em;overflow-wrap:anywhere}
+.cb-product:first-child{background:#eaf1ff;position:sticky;top:0;padding-block:.95em;z-index:1}
+.cb-product span:first-child{font-size:.87em}
+.cb-product>:last-child{text-align:center}
+.cb-row{justify-content:space-between;min-height:2.9em;padding:.35em;border-bottom:1px solid #e5eaf2;overflow-wrap:anywhere}
+.cb-row input[type=number]{padding-left:6px;width:9em;text-align:right}
+.cb-total{padding:.55em .9em;font-size:1.14em;font-weight:750;margin:0}
+.cb-total b{font-size:1.3em}
+.cb-qty,.cb-submit{margin-top:.75em}
+.cb .cb-submit{width:100%;min-height:40px}
+@media(max-width:1120px){
+ .cb fieldset{grid-template-columns:minmax(0,1fr)}
+ .cb-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+ .cb-fields{grid-template-columns:minmax(0,1fr)}
+ .cb-wide{grid-column:auto}
+ .cb section{padding:1em}
+ .cb-heading{flex-wrap:wrap;gap:.6em}
+ .cb-heading>div:nth-child(2){flex:1 1 70%}
+ .cb-heading>:last-child{margin-left:0}
+ .cb button,.cb :is(input:not([type=radio]),select,textarea){min-height:40px}
+ .cb-fields svg,.cb-search>svg{top:12px}
+ .cb-product{grid-template-columns:minmax(0,1fr) auto}
+ .cb-product:first-child{display:none}
+ .cb-product span:first-child{grid-column:1/-1}
+ .cb-product span:nth-child(3)::before{content:"In stock: "}
+ .cb-search{gap:4px}
+}

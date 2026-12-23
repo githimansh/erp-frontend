@@ -1,0 +1,195 @@
+/* Keep the light rail local to the invoice register. */
+.pos-workspace{
+  --pos-size:clamp(11px,.9vw,15px);
+  --pos-detail:clamp(10.5px,.85vw,14px);
+  --pos-gap:clamp(10px,.95vw,17px);
+  --pos-control:clamp(33px,2.55vw,45px);
+  --pos-shadow:0 3px 8px #1939690e,0 1px 2px #1735690b;
+  --pos-bg:#f5f8ff;
+  --pos-ink:#172b4d;
+  --pos-deep:#101b35;
+  --pos-border:#e5eaf2;
+  --pos-head:#eaf1ff;
+}
+[data-theme=dark] .pos-workspace{
+  --pos-bg:var(--dash-bg);--pos-ink:var(--ink);--pos-deep:var(--text);--pos-border:var(--edge);--pos-head:var(--tint)
+}
+.retail-workspace.pos-workspace{background:var(--pos-bg)}
+.pos-workspace .rf-nav{
+  background:var(--dash-card);border-right:1px solid var(--pos-border);color:var(--pos-ink);
+  box-shadow:2px 1px 10px #21386808;padding-inline:clamp(7px,.72vw,13px)
+}
+.pos-workspace .rf-brand{color:var(--pos-deep)}
+.pos-workspace .rf-brand i{color:white}
+.pos-workspace .rf-brand button{background:var(--tint);color:var(--blue);padding:6px}
+.pos-workspace .rf-nav .rf-store{color:var(--pos-ink);background:var(--pos-bg);border:1px solid var(--pos-border)}
+.pos-workspace .rf-nav .rf-entry button{font-weight:500}
+.pos-workspace .rf-nav .rf-entry:hover,.pos-workspace .rf-nav button:hover{color:var(--blue);background:var(--pos-head)}
+.pos-workspace .rf-entry.chosen{background:var(--pos-head);box-shadow:inset 3px 0 var(--blue);color:var(--blue)}
+.pos-workspace .rf-nav .chosen button{font-weight:700}
+.pos-workspace .rf-nav footer{border-color:var(--pos-border)}
+.pos-workspace .rf-nav footer small,.pos-workspace .rf-child{color:var(--pos-ink)}
+.pos-workspace .rf-nav footer .rf-avatar{background:#455cff}
+.pos-workspace .rf-nav footer button:first-child{position:relative}
+.pos-workspace .rf-nav footer button:first-child:after{content:"";position:absolute;bottom:0;left:26px;width:10px;height:10px;border-radius:50%;background:#14b879;border:2px solid var(--dash-card)}
+.pos-workspace .rf-top .rf-find{width:min(28vw,420px)}
+.pos-workspace .pos-main>.content{padding:0 var(--pos-gap) 14px;max-width:none;width:100%;min-width:0}
+.pos-page{font:var(--pos-size)/1.35 "Segoe UI",Arial,sans-serif;color:var(--pos-ink);min-width:0}
+.pos-page :is(input,button,select){font:inherit;color:inherit}
+.pos-page svg{flex-shrink:0}
+.pos-intro,.pos-metric,.pos-filters,.pos-pager,.pos-pager>div,.pos-custom{display:flex;align-items:center}
+.pos-intro{gap:clamp(11px,1.2vw,20px);height:clamp(78px,6.35vw,118px);padding:0 .45vw}
+.pos-intro>span{background:color-mix(in srgb,var(--blue) 12%,var(--pos-bg));color:var(--blue);border-radius:26%;width:clamp(44px,4vw,66px);aspect-ratio:1;display:grid;place-items:center}
+.pos-intro h1{margin:0;color:var(--pos-deep);font-size:clamp(20px,1.72vw,30px);font-weight:750;letter-spacing:-.6px}
+.pos-intro p{margin:4px 0 0;font-size:1.06em}
+.pos-counter{margin-left:auto;height:85%;max-width:30%}
+.pos-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--pos-gap)}
+.pos-metric,.pos-card{background:var(--dash-card);border:1px solid var(--pos-border);border-radius:13px;box-shadow:var(--pos-shadow)}
+.pos-metric{position:relative;gap:clamp(8px,.95vw,18px);min-width:0;padding:.85vw .98vw;min-height:clamp(80px,6.5vw,118px);border-color:color-mix(in srgb,var(--tone) 12%,var(--dash-card));color:var(--pos-deep)}
+.pos-metric.cart{--tone:#0ca541}
+.pos-metric.sales{--tone:#155eef}
+.pos-metric.credits{--tone:#7c3aed}
+.pos-metric.due{--tone:#f5800b}
+.pos-metric>span{display:grid;place-items:center;flex:none;align-self:flex-start;width:clamp(36px,3.32vw,56px);aspect-ratio:1;border-radius:12px;color:var(--tone);background:color-mix(in srgb,var(--tone) 13%,var(--dash-card))}
+.pos-metric>div{min-width:0;z-index:1;font-weight:650;font-size:var(--pos-detail);overflow-wrap:anywhere}
+.pos-metric strong{display:block;font-size:clamp(17px,1.46vw,26px);font-weight:750;letter-spacing:-.45px;margin:2px 0 3px;line-height:1.24;font-variant-numeric:tabular-nums}
+.pos-metric small{display:flex;flex-wrap:wrap;align-items:center;gap:3px;font-weight:400;color:var(--pos-ink);font-size:.95em}
+.pos-metric small b{display:flex;align-items:center}
+.pos-metric small svg{height:11px;width:11px;stroke-width:3}
+.pos-metric .up{color:#119343}
+.pos-metric .down{color:var(--danger)}
+.pos-flourish{position:absolute;right:5%;top:33%;width:16%;color:var(--tone)}
+.pos-filters{gap:var(--pos-gap);margin:clamp(12px,1.15vw,21px) 0;flex-wrap:wrap}
+.pos-filters :is(label,button),.pos-filters>select,.pos-custom input{
+  display:flex;align-items:center;gap:9px;min-height:var(--pos-control);padding:0 1vw;
+  border:1px solid color-mix(in srgb,var(--blue) 10%,var(--pos-border));background:var(--dash-card);
+  border-radius:9px;box-shadow:0 2px 4px #15294a06
+}
+.pos-filters label:first-child{flex:1 1 27%;max-width:37%}
+.pos-filters input,.pos-filters label select{border:none;background:transparent;min-width:0;width:100%;height:100%;padding:0}
+.pos-filters label select{min-height:calc(var(--pos-control) - 2px)}
+.pos-filters option{background:var(--dash-card);color:var(--pos-ink)}
+.pos-filters input::placeholder{color:var(--muted)}
+.pos-filters :is(input,select):focus-visible{outline-offset:3px}
+.pos-filters>select{min-width:12.5%}
+.pos-filters label:nth-child(2){min-width:14%;font-weight:600}
+.pos-filters svg{width:15px;height:15px}
+.pos-filters button{font-weight:650;color:var(--blue);justify-content:center;transition:box-shadow .18s}
+.pos-filters button:first-of-type{margin-left:auto}
+.pos-filters button:last-child{color:white;background:var(--solid);border-color:var(--solid)}
+.pos-filters button:hover{box-shadow:0 3px 8px #155eef30}
+.pos-custom{justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.pos-custom label{display:flex;gap:8px;align-items:center}
+.pos-card{padding:5px 5px 0;overflow:hidden}
+.pos-card>p{text-align:center;padding:40px 8px;margin:0}
+.pos-card>p button{color:var(--blue);border:0;background:none;font-weight:600}
+.pos-scroll{max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;border-radius:9px 9px 0 0}
+.pos-page table{width:100%;border-collapse:separate;border-spacing:0;white-space:nowrap;font:inherit;font-size:var(--pos-detail);color:var(--pos-deep);font-variant-numeric:tabular-nums}
+.pos-page table :is(td,th){text-align:left;padding:4px .77vw;vertical-align:middle;background:var(--dash-card);border:none;color:inherit;letter-spacing:normal;text-transform:none;font-size:inherit;line-height:1.28}
+.pos-page table th{background:var(--pos-head);height:clamp(31px,2.45vw,45px);font-weight:700}
+.pos-page table td{height:clamp(39px,3.19vw,62px);border-bottom:1px solid var(--pos-border)}
+.pos-page table tr:hover td{background:var(--hover)}
+.pos-page table b{font-size:1.07em;font-weight:700}
+.pos-page table small{display:block;color:var(--pos-ink);font-size:.96em;margin-top:2px}
+.pos-page table :is(td,th):last-child{text-align:center;position:sticky;right:0;z-index:1}
+.pos-page table :is(td,th):nth-child(3),.pos-page table :is(td,th):nth-child(5){text-align:center}
+.pos-page .pos-returned{color:var(--danger)}
+.pos-page .pos-normal{color:var(--blue)}
+.pos-page time{display:flex;align-items:center;gap:6px;color:var(--pos-ink)}
+.pos-tag{display:block;width:fit-content;border-radius:12px;font-size:.97em;font-weight:650;padding:1px 7px;background:#edf0f6;color:#42526d}
+.pos-tag.CASH,.pos-tag.state-2{background:#d3f9db;color:#087332}
+.pos-tag.CARD,.pos-tag.state-1{background:#e3edff;color:#104dd0}
+.pos-tag.UPI{background:#eee4ff;color:#6620bb}
+.pos-tag.BANK,.pos-tag.BANK_TRANSFER{background:#d9f5f5;color:#086767}
+.pos-page details{color:var(--pos-ink)}
+.pos-page details summary{cursor:pointer;padding:2px 0 0}
+.pos-page button.pos-credit{display:block;max-width:155px;white-space:normal;overflow-wrap:anywhere;background:transparent;color:var(--blue);border:none;padding:4px 0;text-align:left}
+.pos-pager{justify-content:space-between;gap:10px;padding:.9vw .82vw 1.05vw;font-size:var(--pos-detail);font-weight:600}
+.pos-pager>div{gap:6px}
+.pos-pager :is(button,span[aria-current]){display:grid;place-items:center;min-width:clamp(31px,2.55vw,44px);height:clamp(29px,2.3vw,40px);border-radius:6px;background:var(--dash-card);color:var(--pos-ink);border:1px solid var(--pos-border)}
+.pos-pager span[aria-current]{background:var(--solid);color:white}
+.pos-pager svg{width:15px;height:15px}
+.pos-pager button:enabled:hover{background:var(--pos-head)}
+@media(min-width:1025px){
+ .retail-workspace.pos-workspace.expanded{--rail:clamp(185px,16.9vw,280px)}
+ .pos-workspace .rf-entry button:first-child{min-height:2.43vw;font-size:clamp(10.5px,.87vw,15px);padding-left:9px}
+ .pos-workspace .rf-nav .rf-store{margin:6px 4px 13px;width:calc(100% - 8px)}
+ .pos-workspace .rf-brand{height:clamp(43px,3.63vw,65px)}
+ .pos-workspace .rf-brand i{width:clamp(29px,2.39vw,47px)}
+ .pos-workspace .rf-nav footer{min-height:clamp(52px,4.45vw,80px);padding:10px 5px}
+}
+@media(max-width:1150px){
+ .pos-page table :is(td,th){padding-inline:7px}
+ .pos-flourish{width:13%}
+ .pos-page table :is(td,th):last-child{box-shadow:-1px 0 var(--pos-border)}
+}
+@media(max-width:1024px){
+ .pos-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .pos-metric{padding:12px}
+ .pos-flourish{width:46px}
+ .pos-filters label:first-child{max-width:none}
+ .pos-page{--pos-size:13px;--pos-detail:12px;--pos-control:40px}
+ .pos-page table td{height:54px;padding-inline:12px}
+ .pos-pager{padding:13px 8px}
+ .pos-page .bill-actions{width:37px;height:37px}
+}
+@media(max-width:760px){
+ .pos-workspace .rf-top .rf-find:not(.searching){width:auto}
+ .pos-workspace .rf-top .rf-find.searching{width:100%}
+ .pos-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .pos-filters label:first-child{grid-column:1/-1}
+ .pos-filters :is(label,button),.pos-filters>select{padding:0 10px;min-width:0}
+ .pos-filters button:first-of-type{margin-left:0}
+ .pos-counter{max-width:27%}
+ .pos-intro{gap:8px}
+ .pos-intro h1{font-size:19px}
+ .pos-intro p{font-size:11px}
+ .pos-intro>span{width:36px}
+ .pos-intro>span svg{width:21px}
+ .pos-metric{align-items:start;padding:10px;gap:7px}
+ .pos-metric>span{width:28px;border-radius:8px}
+ .pos-metric>span svg{width:17px}
+ .pos-metric>div{font-size:11px}
+ .pos-metric strong{font-size:16px}
+ .pos-flourish{display:none}
+ .pos-pager{flex-wrap:wrap;justify-content:center}
+ .pos-pager :is(button,span[aria-current]){min-width:37px;height:37px}
+}
+@media(max-width:370px){
+ .pos-metric{display:block}
+ .pos-metric>span{margin-bottom:6px}
+ .pos-counter{display:none}
+}
+
+/* On a phone, group values under the invoice rather than covering totals with sticky actions. */
+@media(max-width:600px){
+ .pos-page .pos-card{padding:0;background:transparent;border:none;box-shadow:none}
+ .pos-scroll{overflow:visible}
+ .pos-page table,.pos-page tbody{display:block}
+ .pos-page table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .pos-page table tbody{display:grid;gap:10px}
+ .pos-page tbody tr{
+   display:grid;grid-template-columns:1fr 1fr;position:relative;gap:10px 12px;
+   background:var(--dash-card);border:1px solid var(--pos-border);border-radius:12px;
+   padding:13px;box-shadow:var(--pos-shadow)
+ }
+ .pos-page table tbody tr td:nth-child(n){
+   display:block;min-width:0;height:auto;padding:0;text-align:left;border:none;background:none;
+   white-space:normal;overflow-wrap:anywhere;box-shadow:none
+ }
+ .pos-page table tbody tr td:first-child b{font-size:14px}
+ .pos-page table tbody tr td:nth-child(2){padding-right:36px}
+ .pos-page table tbody tr td:last-child{position:absolute;top:9px;right:10px}
+ .pos-page table tbody tr td:nth-child(7){display:none}
+ .pos-page table tbody tr td:last-child{box-shadow:none}
+ .pos-page td:nth-child(n+3):nth-child(-n+6)::before{
+   display:block;font-size:11px;margin-bottom:4px;color:var(--muted);font-weight:500
+ }
+ .pos-page td:nth-child(3)::before{content:"Total"}
+ .pos-page td:nth-child(4)::before{content:"Paid at Sale"}
+ .pos-page td:nth-child(5)::before{content:"Due After Returns"}
+ .pos-page td:nth-child(6)::before{content:"Return Status"}
+ .pos-page td:nth-child(4) .pos-tag{display:inline-block;margin-left:5px}
+ .pos-page table small{margin-top:4px}
+ .pos-page .pos-pager{padding-top:16px}
+}

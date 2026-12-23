@@ -1,0 +1,133 @@
+:root {
+  --canvas:#f3f6fb;--surface:#fff;--ink:#172940;--muted:#566b84;--edge:#dce4ef;
+  --tint:#eaf2ff;--accent:#1456c2;--solid:#175ed2;--danger:#bc2437;--hover:#f3f8ff;
+  --nav:248px;--depth:0 2px 5px #14305a08;--radius:12px;
+  --ui:Inter,"Segoe UI",system-ui,sans-serif;
+}
+:root[data-theme=dark] {
+  color-scheme:dark;
+  --canvas:#0c1524;--surface:#152337;--ink:#edf4ff;--muted:#afc2d9;--edge:#30455f;
+  --tint:#1d395d;--accent:#94c3ff;--solid:#235ec1;--danger:#ff909a;--hover:#1c304a;
+}
+html body,.app-shell .main-area {background:var(--canvas)!important;color:var(--ink)!important;font:14px/1.5 var(--ui)}
+.app-shell :is(h1,h2,h3,h4,button,input,textarea,select,table,label,.brand b),.rf-dialog{font-family:var(--ui)!important}
+.app-shell .main-area,.main-area .content{min-width:0;width:auto;max-width:none}
+.app-shell .content{padding:clamp(12px,1.6vw,26px)}
+.app-shell .sidebar{display:flex;flex-direction:column;background:var(--surface);border-right:1px solid var(--edge);color:var(--ink);width:var(--nav);height:100dvh;padding:15px 11px 0;overflow:hidden!important}
+.app-shell .sidebar .brand{padding:0 8px 16px;align-items:center}
+.app-shell .sidebar .brand-mark{width:34px;height:34px;border-radius:10px;background:var(--solid);color:white}
+.app-shell .sidebar .brand b{font-size:17px;color:var(--ink)}
+.app-shell .sidebar :is(.nav-caption,.brand small){color:var(--muted);font-size:10px;font-weight:650;letter-spacing:1.2px}
+.app-shell .sidebar .store-select{margin:0 0 12px;background:var(--canvas);color:var(--ink);border-color:var(--edge);flex-shrink:0}
+.app-shell .store-select span{min-width:0;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+.app-shell .sidebar nav{display:flex;flex-direction:column;gap:3px;flex:1;min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:var(--edge) transparent}
+.app-shell .sidebar nav button{display:flex;align-items:center;gap:11px;min-height:39px;padding:8px 11px;font-size:13px;font-weight:500;line-height:1.3;text-align:left;border-radius:8px;color:var(--muted);background:transparent;flex-shrink:0}
+.app-shell .sidebar nav button:hover,.app-shell .sidebar .logout-action:hover{color:var(--accent);background:var(--hover)}
+.app-shell .sidebar nav button.active,.app-shell .sidebar:not(.sidebar-open) nav button.active{background:var(--tint);color:var(--accent);font-weight:650;box-shadow:inset 3px 0 var(--solid)}
+.app-shell .sidebar .sidebar-bottom.logout-action{display:flex!important;align-items:center;margin:8px 0 0;padding:15px 8px;min-height:52px;border-color:var(--edge);color:var(--ink);font-weight:600}
+.app-shell .sidebar .sidebar-menu-toggle{color:var(--accent)!important;background:var(--tint);border:0;border-radius:8px;top:15px;right:12px}
+.app-shell .topbar{min-height:60px;height:auto;padding:10px 18px;gap:12px;background:var(--surface)!important;color:var(--ink);border-bottom:1px solid var(--edge)}
+.app-shell .topbar .breadcrumb{margin:0;color:var(--muted)}
+.app-shell .topbar .breadcrumb b{color:var(--ink)}
+.app-shell .main-area :is(.panel,.stat-card,.p4-card,.p5-card,.p6-card,.p7-card,.p8-card,.purchase-panel,.p7-wide-card,.welcome,.modal-card,.notice,[class$="-heading"],[class$="-hero"]){
+  background:var(--surface)!important;color:var(--ink)!important;border:1px solid var(--edge)!important;border-radius:var(--radius);box-shadow:var(--depth);min-width:0
+}
+.app-shell .main-area :is([class$="-heading"],[class$="-hero"]){padding:16px;flex-wrap:wrap;gap:12px}
+.app-shell .main-area :is(h1,h2,h3,h4){color:var(--ink)!important;font-weight:650;line-height:1.3;letter-spacing:-.02em;margin:0 0 6px;overflow-wrap:anywhere}
+.app-shell .main-area h1{font-size:clamp(19px,1.5vw,24px)!important}
+.app-shell .main-area h2,.rf-dialog h2{font-size:19px!important}
+.app-shell .main-area h3,.rf-dialog h3{font-size:16px!important}
+.app-shell .main-area :is(p,small,.empty-state,.stat-top,.eyebrow),.rf-dialog :is(p,small){color:var(--muted)!important;font-size:13px;line-height:1.5}
+.app-shell .main-area :is(.stat-card strong,.panel-head b){color:var(--ink);overflow-wrap:anywhere}
+.app-shell .main-area .stat-card strong{font-size:clamp(19px,1.65vw,26px)}
+.app-shell .main-area :is(button,input,select,textarea),.rf-dialog :is(button,input,select){max-width:100%;font-size:13px;border-radius:8px}
+.app-shell .main-area :is(input:not([type=checkbox],[type=radio],[type=file]),select,textarea),.rf-dialog :is(input,select){
+  min-width:0;min-height:39px;border:1px solid var(--edge);background:var(--surface)!important;color:var(--ink)!important;padding:8px 10px;box-sizing:border-box
+}
+.app-shell .main-area .search{background:var(--surface);border:1px solid var(--edge);color:var(--muted);min-width:0;max-width:100%}
+.app-shell .main-area .search input{border:0!important;background:transparent!important}
+.app-shell .main-area label,.rf-dialog label{color:var(--muted);font-size:13px;font-weight:600;min-width:0}
+.app-shell .main-area button,.rf-dialog button{font-weight:600;min-height:36px}
+.app-shell .main-area :is(.btn-primary,[class$="-primary"],[class$="-tabs"] button.active),.rf-dialog .btn-primary{background:var(--solid)!important;color:white!important;border:1px solid var(--solid)!important;padding:9px 14px}
+.app-shell .main-area :is(.btn-light,[class$="-tabs"] button:not(.active)),.rf-dialog .btn-light{background:var(--surface)!important;color:var(--accent)!important;border:1px solid var(--edge)!important;padding:8px 12px}
+button:disabled{opacity:.55;cursor:not-allowed}
+:where(button,input,textarea,select,summary):focus-visible{outline:3px solid var(--accent)!important;outline-offset:2px}
+.app-shell .main-area :is([class$="-tabs"],.table-tools,.panel-head,[class$="-actions"]){display:flex;flex-wrap:wrap;gap:8px;max-width:100%}
+.app-shell .main-area :is([class*="table-wrap"],.table-wrap),.rf-dialog .table-wrap{overflow:auto;max-width:100%;min-width:0;overscroll-behavior-inline:contain}
+.app-shell .main-area table,.rf-dialog table{width:100%;font-size:13px;border-collapse:separate;border-spacing:0;font-variant-numeric:tabular-nums}
+.app-shell .main-area table :is(th,td),.rf-dialog :is(th,td){padding:12px 14px;border:0;border-bottom:1px solid var(--edge)!important;color:var(--ink)!important;background:var(--surface)!important;vertical-align:middle;line-height:1.45}
+.app-shell .main-area table th,.rf-dialog th{background:var(--canvas)!important;color:var(--muted)!important;text-transform:none;font-size:12px;font-weight:650;letter-spacing:.01em;white-space:nowrap}
+.app-shell .main-area table tbody tr:hover td{background:var(--hover)!important}
+.app-shell .main-area td small{display:block;font-size:12px;margin-top:3px}
+.app-shell .link-action{display:block;background:none;border:0;color:var(--accent);text-align:left;padding:4px 0;white-space:normal;overflow-wrap:anywhere;max-width:220px}
+.return-register{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.return-register label{display:grid;gap:6px;max-width:420px}
+.credit-list{min-width:0;padding:16px}
+.credit-list input{width:min(100%,370px);margin:10px 0}
+.credit-list td:first-child b{display:block;overflow-wrap:anywhere;white-space:normal;width:210px;font-size:12px}
+.rf-dialog{padding:0;width:min(760px,95vw);max-height:92dvh;overflow:auto;border:1px solid var(--edge);color:var(--ink);background:var(--surface);border-radius:16px;box-shadow:0 18px 60px #07152938;overflow-wrap:anywhere}
+.rf-dialog::backdrop{background:#07162a88}
+.rf-dialog :is(header,footer),.credit-line{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.rf-dialog :is(header,footer),.credit-sheet,.refund-fields,.refund-metrics{padding:16px 20px}
+.rf-dialog header{border-bottom:1px solid var(--edge)}
+.rf-dialog footer{border-top:1px solid var(--edge);background:var(--surface);position:sticky;bottom:0}
+.rf-dialog :is(p,h2){margin:0}
+.rf-dialog input,.rf-dialog select{display:block;width:100%;margin-top:5px}
+.refund-metrics,.refund-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(160px,100%),1fr));gap:12px}
+.refund-metrics{background:var(--tint);font-size:13px;color:var(--muted)}
+.refund-metrics b{display:block;color:var(--ink);font-size:17px}
+.refund-lines article{display:grid;grid-template-columns:1fr 128px;padding:14px 20px;border-bottom:1px solid var(--edge);gap:10px}
+.refund-lines label b,.credit-sheet strong{color:var(--accent)}
+.rf-dialog [role=alert]{color:var(--danger)!important;padding:8px}
+.credit-line{border-top:1px solid var(--edge);padding:10px 0}
+.credit-sheet .table-wrap{margin:16px 0}
+@media(min-width:761px){
+ .app-shell .sidebar{transform:none!important;visibility:visible}
+ .app-shell .main-area.sidebar-visible{margin-left:var(--nav)!important}
+ .app-shell .sidebar:not(.sidebar-open){width:66px!important;min-width:66px!important;padding:12px 6px 0}
+ .app-shell .main-area.sidebar-hidden{margin-left:66px!important}
+ .app-shell .sidebar:not(.sidebar-open) nav{display:flex!important}
+ .app-shell .sidebar:not(.sidebar-open) :is(.brand>div:nth-child(2),.store-select,.nav-caption,nav span,.logout-action span){display:none!important}
+ .app-shell .sidebar:not(.sidebar-open) nav button{justify-content:center;padding:0!important}
+ .app-shell .sidebar:not(.sidebar-open) .sidebar-menu-toggle{display:grid!important;position:static!important;margin:0 auto 10px}
+ .app-shell .mobile-sidebar-toggle,.app-shell .mobile-sidebar-backdrop{display:none!important}
+}
+@media(max-width:1024px){
+ .app-shell .main-area :is([class$="-grid"],.dashboard-grid,.pos-layout,.profile-grid,.billing-form-grid){grid-template-columns:minmax(0,1fr)!important}
+ .app-shell .main-area :is([class$="-grid"],.panel,.pos-layout)>*{min-width:0;max-width:100%}
+}
+@media(max-width:760px){
+ .app-shell .sidebar.sidebar-open{width:min(292px,85vw);visibility:visible;transform:none}
+ .app-shell .main-area:is(.sidebar-visible,.sidebar-hidden){margin:0!important;width:100%}
+ .app-shell .sidebar:not(.sidebar-open){visibility:hidden;transform:translateX(-105%)}
+ .app-shell .mobile-sidebar-toggle{display:inline-flex!important}
+ .app-shell .topbar{padding:8px 12px;gap:8px}
+ .app-shell .topbar :is(.status-dot,.avatar){display:none}
+ .app-shell .main-area :is(.welcome,.panel-head,[class$="-heading"]){flex-wrap:wrap;gap:10px}
+ .app-shell .main-area .table-tools .search{width:100%}
+ .app-shell .main-area :is(form,.panel,.notice,.modal-card){max-width:100%;overflow-wrap:anywhere}
+ .invoice-preview-modal{width:96vw!important;max-height:92dvh!important;overflow:auto!important}
+ .invoice-toolbar{flex-wrap:wrap}
+ .rf-dialog footer{position:static}
+ .refund-lines article{grid-template-columns:minmax(0,1fr)}
+ .refund-metrics{grid-template-columns:1fr 1fr}
+ .refund-metrics b{font-size:15px}
+ .rf-dialog :is(header,footer),.credit-sheet,.refund-fields,.refund-metrics,.refund-lines article{padding:12px}
+ .rf-dialog button{min-height:42px}
+}
+
+html body .rf-toast{background:var(--surface);color:var(--ink);border:1px solid var(--edge);font:14px var(--ui);border-radius:var(--radius)}
+.app-shell .main-area .notice{border-left:3px solid var(--accent)!important;padding:12px 16px}
+.app-shell .main-area :is(input,textarea)::placeholder{color:var(--muted);opacity:.9}
+.app-shell .main-area .table-tools .search{padding:0 10px}
+.rf-dialog form{margin:0}
+.rf-dialog .refund-lines :is(p,small){margin:3px 0}
+.rf-dialog .refund-lines label input{margin-bottom:4px}
+.rf-dialog .refund-lines article{align-items:center}
+@media(max-width:540px){
+ .rf-dialog .refund-metrics div:last-child{grid-column:span 2}
+ .rf-dialog footer button{flex:1 1 135px}
+ .rf-dialog .refund-lines label{display:grid;grid-template-columns:1fr 96px;align-items:center;gap:6px}
+ .rf-dialog .refund-lines label :is(b,span){grid-column:span 2}
+ .rf-dialog .refund-lines label input{width:96px}
+}
