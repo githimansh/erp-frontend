@@ -50,7 +50,7 @@ const ItemForm = () => {
                 toast.error("Unable to add item");
             }
         } catch (error) {
-            console.error(error);
+            console.error("Request failed", error.response?.status ?? error.name);
             toast.error("Unable to add item");
         } finally {
             setLoading(false);

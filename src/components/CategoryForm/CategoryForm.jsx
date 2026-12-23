@@ -1,4 +1,4 @@
-import {useContext, useEffect, useState} from "react";
+import {useContext, useState} from "react";
 import {assets} from "../../assets/assets.js";
 import toast from "react-hot-toast";
 import {addCategory} from "../../Services/CategoryService.js";
@@ -45,7 +45,7 @@ const CategoryForm = () => {
                 setImage(false);
             }
         }catch(err) {
-            console.error(err);
+            console.error("Request failed", err.response?.status ?? err.name);
             toast.error("Error adding category");
         }finally {
             setLoading(false);

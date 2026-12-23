@@ -1,9 +1,9 @@
-// Run from client after the isolated Maven fixture run and starting Vite.
+// Run via npm test against the built preview and synthetic report fixture.
 import {chromium} from "playwright-core";
 import {readFileSync} from "node:fs";
 import assert from "node:assert/strict";
 
-const fixture=JSON.parse(readFileSync("../target/browser-report.json"));
+const fixture=JSON.parse(readFileSync(process.env.ERP_FIXTURE || "target/browser-report.json"));
 const browser=await chromium.launch({channel:"chrome",headless:true});
 try{
   const page=await browser.newPage({viewport:{width:1145,height:613}});
@@ -15,7 +15,7 @@ try{
   const products=["Banana","Tomato","Grapes","Apple"].map((name,i)=>({id:String(i+1),data:{
     name,productCode:name.slice(0,3).toUpperCase()+"-00"+(i+1),stock:[250,180,120,75][i],category:i===1?"Vegetables":"Fruits",sellingPrice:[500,20,50,100][i],costPrice:[400,16,45,75][i]
   }}));
-  await page.route("http://localhost:8080/**",async route=>{
+  await page.route((process.env.ERP_API || "http://localhost:8080") + "/**",async route=>{
     const path=new URL(route.request().url()).pathname;
     paths.push(path);
     if(route.request().method()==="POST"&&!path.endsWith("/login"))posts.push(route.request().postDataJSON());
@@ -32,7 +32,7 @@ try{
       signature:"data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="120" height="42"><text x="5" y="30" font-size="22" font-style="italic" font-family="cursive">Sample</text></svg>')
     }));
   });
-  await page.goto("http://localhost:5173");
+  await page.goto(process.env.ERP_WEB || "http://localhost:5173");
   const button=name=>page.getByRole("button",{name,exact:true}).first();
   const nav=name=>page.locator("nav button").filter({hasText:name}).first().click();
   await page.fill("#email","test@example.invalid");
@@ -40,7 +40,7 @@ try{
   await button("Sign in").click();
   await page.locator("nav button").first().waitFor();
 
-  const snap=name=>page.screenshot({path:"../target/"+name+".png",fullPage:true});
+  const snap=name=>page.screenshot({path:"target/"+name+".png",fullPage:true});
   await nav("Store Profile");
   await button("Update Profile").waitFor();
   await page.getByText("Signed in successfully").waitFor({state:"hidden",timeout:10000});

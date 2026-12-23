@@ -1,5 +1,5 @@
-import axios from "axios";
+import api from "./api.js";
 
 export const login = async (data) => {
-    return await axios.post((import.meta.env.VITE_API_BASE_URL || "http://localhost:8080/api/v1.0") + "/login", data);
+    return await api.post("/login", data);
 }

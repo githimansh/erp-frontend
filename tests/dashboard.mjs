@@ -1,9 +1,9 @@
-// Run from client after the isolated Maven fixture run and starting Vite.
+// Run via npm test against the built preview and synthetic report fixture.
 import {chromium} from "playwright-core";
 import {readFileSync} from "node:fs";
 import assert from "node:assert/strict";
 
-const fixture=JSON.parse(readFileSync("../target/browser-report.json"));
+const fixture=JSON.parse(readFileSync(process.env.ERP_FIXTURE || "target/browser-report.json"));
 const browser=await chromium.launch({channel:"chrome",headless:true});
 try{
   const page=await browser.newPage({viewport:{width:1360,height:820}});
@@ -13,12 +13,17 @@ try{
   page.on("console",msg=>{if(msg.type()==="error"){errors.push(msg.text());console.error(msg.text().slice(0,180))}});
   // All requests to the API are intercepted. The test never submits a real sale or return.
   let fail=false;
-  const products=Array.from({length:4},(_,i)=>({id:String(i+1),data:{name:"Product "+(i+1),stock:i,reorderLevel:5}}));
+  const products=Array.from({length:4},(_,i)=>({id:String(i+1),data:{name:"Product "+(i+1),imageUrl:"/api/v1.0/files/sample",stock:i,reorderLevel:5}}));
   const invoices=Array.from({length:7},(_,i)=>({...fixture.invoices[0],invoiceNo:String(2000000+i),createdAt:new Date(Date.now()-i*86400000).toISOString(),grandTotal:(i+1)*100}));
-  await page.route("http://localhost:8080/**",async route=>{
+  await page.route((process.env.ERP_API || "http://localhost:8080") + "/**",async route=>{
     const path=new URL(route.request().url()).pathname;
     const now=Date.now()/1000;
     if(fail&&path.endsWith("/expenses")){fail=false;await route.fulfill({json:{message:"Retry test"},status:503,headers:{"Access-Control-Allow-Origin":"*"}});return}
+    if (path.endsWith("/files/sample")) {
+      assert.ok(route.request().headers().authorization?.startsWith("Bearer fixture."))
+      await route.fulfill({contentType:"image/svg+xml",body:'<svg xmlns="http://www.w3.org/2000/svg" width="8" height="8"/>',headers:{"Access-Control-Allow-Origin":"*"}})
+      return
+    }
     const body=path.endsWith("/products")?products:path.endsWith("/login")?{role:"ADMIN",token:"fixture."+Buffer.from(JSON.stringify({sub:"admin@example.invalid",iat:now,exp:now+3600})).toString("base64")+".fixture"}:
       path.endsWith("/bank/statement")?{lines:[],matched:0,unmatched:0}:path.endsWith("/financial")?fixture.report:path.endsWith("/pos/invoices")?invoices:
       path.endsWith("/returns")?fixture.returns:path.endsWith("/overview")?{}:[];
@@ -33,7 +38,7 @@ try{
       return {document:doc,focus(){},print(){window.printJobs.push(doc.body.textContent)}};
     };
   });
-  await page.goto("http://localhost:5173");
+  await page.goto(process.env.ERP_WEB || "http://localhost:5173");
   const button=name=>page.getByRole("button",{name,exact:true}).first();
   const nav=name=>page.locator("nav button").filter({hasText:name}).first().click();
   await page.fill("#email","test@example.invalid");
@@ -41,11 +46,12 @@ try{
   await button("Sign in").click();
   await page.locator("nav button").first().waitFor();
   await page.locator(".rf-tile").first().waitFor();
+  await page.waitForFunction(() => [...document.images].some(img => img.src.startsWith("blob:") && img.naturalWidth === 8))
   await page.waitForTimeout(2700);
   for(const width of [1078,1440,768,390,360,1366]){
     await page.setViewportSize({width,height:width===1078?602:900});
     await page.waitForTimeout(300);
-    await page.screenshot({path:"../target/dashboard-"+width+".png",fullPage:true});
+    await page.screenshot({path:"target/dashboard-"+width+".png",fullPage:true});
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),"overflow "+width);
   }
   const period=page.getByLabel("Dashboard period");
@@ -65,7 +71,7 @@ try{
     await button("Download "+ext).click();
     const file=await event;
     assert.ok(file.suggestedFilename().endsWith("."+ext.toLowerCase()));
-    await file.saveAs("../target/dashboard."+ext.toLowerCase());
+    await file.saveAs("target/dashboard."+ext.toLowerCase());
   }
   for(const name of ["Help","Notifications","Profile","Settings"]){
     await button(name).click();await button("Dismiss").click();

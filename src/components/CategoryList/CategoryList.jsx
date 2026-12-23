@@ -1,3 +1,4 @@
+import ApiImage from '../ApiImage.jsx'
 import './CategoryList.css';
 import {useContext, useState} from "react";
 import {AppContext} from "../../context/AppContext.jsx";
@@ -23,7 +24,7 @@ const CategoryList = () => {
                 toast.error("Unable to delete category");
             }
         } catch (error) {
-            console.error(error);
+            console.error("Request failed", error.response?.status ?? error.name);
             toast.error("Unable to delete category");
         }
     }
@@ -51,7 +52,7 @@ const CategoryList = () => {
                         <div className="card p-3 category-card" style={{backgroundColor: category.bgColor}}>
                             <div className="d-flex align-items-center">
                                 <div style={{marginRight: '15px'}}>
-                                    <img src={category.imgUrl} alt={category.name} className="category-image" />
+                                    <ApiImage src={category.imgUrl} alt={category.name} className="category-image" />
                                 </div>
                                 <div className="flex-grow-1">
                                     <h5 className="mb-1 text-white">{category.name}</h5>

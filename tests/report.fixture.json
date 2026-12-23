@@ -1,0 +1,266 @@
+{
+  "report": {
+    "from": "2026-12-24",
+    "to": "2026-12-24",
+    "generatedAt": "2026-12-23T19:08:52.243039900Z",
+    "empty": false,
+    "sections": {
+      "Sales Summary": [
+        {
+          "billed": 210.0,
+          "invoices": 1,
+          "completed_orders": 1,
+          "customers_served": 1,
+          "profiles": 0,
+          "new_profiles": 0,
+          "return_count": 1,
+          "refund": 105.0,
+          "net_billed": 105.0,
+          "purchase_cost": 0,
+          "discount_percent": 5.0,
+          "expense_count": 1,
+          "products": 1,
+          "quantity": 4,
+          "valuation": 160,
+          "low_or_out": 1,
+          "out_of_stock": 0,
+          "most_sold": "Test",
+          "least_sold": "Test"
+        }
+      ],
+      "Profit Analysis": [
+        {
+          "gross": 200.0,
+          "discount": 10.0,
+          "sales_returns": 95.0,
+          "net_sales": 95.0,
+          "cogs": 40.0,
+          "gross_profit": 55.0,
+          "expenses": 10.0,
+          "net_profit": 45.0
+        }
+      ],
+      "Invoice Details": [
+        {
+          "invoice": "2000007",
+          "date": "2026-12-24",
+          "customer": "Test",
+          "gross": 200.0,
+          "discount": 10.0,
+          "gst": 20.0,
+          "billed": 210.0,
+          "paid": 210.0,
+          "original_due": 0.0,
+          "type": "GST"
+        }
+      ],
+      "Returns": [
+        {
+          "reference": "RET-20261224-03B8DD94-011D-4537-A909-CC8B887E94F8",
+          "invoice": "2000007",
+          "date": "2026-12-24",
+          "customer": "Test",
+          "method": "CASH",
+          "reason": "Test",
+          "refund": 105.0,
+          "due_applied": 0.0,
+          "payout": 105.0,
+          "products": "Test x 1",
+          "gst": 10.0
+        }
+      ],
+      "Product Sales": [
+        {
+          "product_id": "1000007",
+          "product": "Test",
+          "sold": 2,
+          "returned": 1,
+          "net_quantity": 1,
+          "gross": 200,
+          "discount": 10.0,
+          "revenue": 95.0,
+          "purchase_cost": 80.0,
+          "cogs": 40.0,
+          "sp": 100.0,
+          "cp": 40.0,
+          "profit_per_unit": 55.0,
+          "profit": 55.0
+        }
+      ],
+      "GST Report": [
+        {
+          "taxable": 190.0,
+          "cgst": null,
+          "sgst": null,
+          "igst": null,
+          "unclassified_gst": 20.0,
+          "gst": 20.0,
+          "non_gst_sales": 0,
+          "refunded_gst": 10.0
+        }
+      ],
+      "GST by rate and HSN": [
+        {
+          "rate": 10,
+          "hsn": "Unspecified",
+          "gst": 20
+        }
+      ],
+      "Expenses": [
+        {
+          "date": "2026-12-24",
+          "reference": "2000007",
+          "category": "Rent",
+          "description": null,
+          "method": "CASH",
+          "amount": 10.0
+        }
+      ],
+      "Expense breakdown": [
+        {
+          "date": "2026-12-24",
+          "category": null,
+          "transactions": 1,
+          "amount": 10.0
+        },
+        {
+          "date": null,
+          "category": "Rent",
+          "transactions": 1,
+          "amount": 10.0
+        }
+      ],
+      "Inventory & Stock": [
+        {
+          "product_id": "1000007",
+          "product": "Test",
+          "quantity": 4,
+          "cp": 40,
+          "reorder_level": 4,
+          "valuation": 160,
+          "status": "Low"
+        }
+      ],
+      "Stock movements": [
+        {
+          "date": "2026-12-24",
+          "product_id": "1000007",
+          "product": "Test",
+          "movement": "SALE",
+          "quantity": -2.0,
+          "reference": "2000007"
+        },
+        {
+          "date": "2026-12-24",
+          "product_id": "1000007",
+          "product": "Test",
+          "movement": "SALES_RETURN",
+          "quantity": 1.0,
+          "reference": "RET-20261224-03B8DD94-011D-4537-A909-CC8B887E94F8"
+        }
+      ],
+      "Customer Report": [
+        {
+          "identity_key": "Test",
+          "customer": "Test",
+          "profiles": null,
+          "new_profiles": null,
+          "invoices": 1,
+          "billed": 210.0,
+          "original_due": 0.0,
+          "current_ledger": null
+        }
+      ],
+      "Purchases received": [],
+      "SP and CP Analysis": [
+        {
+          "product_id": "1000007",
+          "product": "Test",
+          "sp": 100.0,
+          "cp": 40.0,
+          "sold": 2,
+          "gross": 200,
+          "purchase_cost": 80.0,
+          "profit_per_unit": 55.0,
+          "profit": 55.0
+        }
+      ],
+      "Discount Report": [
+        {
+          "invoice": "2000007",
+          "date": "2026-12-24",
+          "gross": 200.0,
+          "discount": 10.0,
+          "discount_percent": 5.0
+        }
+      ],
+      "Low Stock": [
+        {
+          "product_id": "1000007",
+          "product": "Test",
+          "quantity": 4,
+          "cp": 40,
+          "reorder_level": 4,
+          "valuation": 160,
+          "status": "Low"
+        }
+      ],
+      "No sales": []
+    }
+  },
+  "returns": [
+    {
+      "returnNo": "RET-20261224-03B8DD94-011D-4537-A909-CC8B887E94F8",
+      "invoiceNo": "2000007",
+      "customer": "Test",
+      "reason": "Test",
+      "refundMethod": "CASH",
+      "refundAmount": 105.0,
+      "dueApplied": 0.0,
+      "payout": 105.0,
+      "status": "COMPLETED",
+      "items": [
+        {
+          "gstRate": 10,
+          "quantity": 1,
+          "costPrice": 40,
+          "productId": "1000007",
+          "taxAmount": 10.0,
+          "unitPrice": 100,
+          "productName": "Test",
+          "refundAmount": 105.0
+        }
+      ],
+      "createdAt": "2026-12-23T19:08:52.060770Z"
+    }
+  ],
+  "invoices": [
+    {
+      "invoiceNo": "2000007",
+      "customer": "Test",
+      "customerPhone": null,
+      "subtotal": 200.0,
+      "discount": 10.0,
+      "taxTotal": 20.0,
+      "grandTotal": 210.0,
+      "paidAmount": 210.0,
+      "dueAmount": 0.0,
+      "paymentMethod": "CASH",
+      "includeGst": true,
+      "returnStatus": "Partial",
+      "items": [
+        {
+          "gstRate": 10,
+          "quantity": 2,
+          "costPrice": 40,
+          "lineTotal": 220,
+          "productId": "1000007",
+          "taxAmount": 20,
+          "unitPrice": 100,
+          "productName": "Test"
+        }
+      ],
+      "createdAt": "2026-12-23T19:08:52.068904Z"
+    }
+  ]
+}

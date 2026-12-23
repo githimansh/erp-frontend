@@ -12,7 +12,7 @@ const OrderHistory = () => {
                 const response = await latestOrders();
                 setOrders(response.data);
             } catch (error) {
-                console.log(error);
+                console.error("Request failed", error.response?.status ?? error.name);
             } finally {
                 setLoading(false);
             }

@@ -11,7 +11,6 @@ node_modules
 dist
 dist-ssr
 *.local
-
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
@@ -22,7 +21,20 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
-
 .env
 .env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+*.dump
+*.backup
+*.sql.gz
+retail-erp-backups/
+logs/
+target/
+dist/
+node_modules/
+uploads/
 vite.local.config.js

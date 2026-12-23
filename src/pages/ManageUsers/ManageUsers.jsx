@@ -7,7 +7,7 @@ import {fetchUsers} from "../../Services/UserService.js";
 
 const ManageUsers = () => {
     const [users, setUsers] = useState([]);
-    const [loading, setLoading] = useState(false);
+    const [, setLoading] = useState(false);
 
     useEffect(() => {
         async function loadUsers() {
@@ -16,7 +16,7 @@ const ManageUsers = () => {
                 const response = await fetchUsers();
                 setUsers(response.data);
             } catch (error) {
-                console.error(error);
+                console.error("Request failed", error.response?.status ?? error.name);
                 toast.error("Unable to fetch users");
             } finally {
                 setLoading(false);

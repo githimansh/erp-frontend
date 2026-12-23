@@ -31,7 +31,7 @@ const UserForm = ({setUsers}) => {
                 role: "ROLE_USER",
             })
         } catch (e) {
-            console.error(e);
+            console.error("Request failed", e.response?.status ?? e.name);
             toast.error("Error adding user");
         } finally {
             setLoading(false);

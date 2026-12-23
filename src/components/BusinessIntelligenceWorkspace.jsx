@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   getBusinessIntelligenceOverview,getBusinessIntelligenceStores,saveBusinessIntelligenceStore,getBusinessIntelligenceEmployees,saveBusinessIntelligenceEmployee,
   getBranchInventory,adjustBranchInventory,getStockTransfers,createStockTransfer,
@@ -8,7 +8,7 @@ import {
 import "./BusinessIntelligenceWorkspace.css";
 
 const money=v=>new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:2}).format(Number(v||0));
-const today=()=>new Date().toISOString().slice(0,10);
+
 const blankStore={code:"",storeName:"",phone:"",email:"",address:"",gstin:"",status:"ACTIVE"};
 const blankEmployee={employeeCode:"",name:"",phone:"",email:"",role:"CASHIER",storeCode:"",status:"ACTIVE"};
 export default function BusinessIntelligenceWorkspace({initialTab="overview",onNotice=()=>{}}){

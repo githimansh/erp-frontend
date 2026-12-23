@@ -1,9 +1,9 @@
-// Run from client after the isolated Maven fixture run and starting Vite.
+// Run via npm test against the built preview and synthetic report fixture.
 import {chromium} from "playwright-core";
 import {readFileSync} from "node:fs";
 import assert from "node:assert/strict";
 
-const fixture=JSON.parse(readFileSync("../target/browser-report.json"));
+const fixture=JSON.parse(readFileSync(process.env.ERP_FIXTURE || "target/browser-report.json"));
 const browser=await chromium.launch({channel:"chrome",headless:true});
 try{
   const page=await browser.newPage({viewport:{width:1360,height:820}});
@@ -12,7 +12,7 @@ try{
   page.on("pageerror",e=>{errors.push(e.message);console.error(e.stack)});
   page.on("console",msg=>{if(msg.type()==="error"){errors.push(msg.text());console.error(msg.text().slice(0,180))}});
   // All requests to the API are intercepted. The test never submits a real sale or return.
-  await page.route("http://localhost:8080/**",async route=>{
+  await page.route((process.env.ERP_API || "http://localhost:8080") + "/**",async route=>{
     const path=new URL(route.request().url()).pathname;
     const now=Date.now()/1000;
     const body=path.endsWith("/login")?{role:"USER",token:"fixture."+Buffer.from(JSON.stringify({iat:now,exp:now+3600})).toString("base64")+".fixture"}:
@@ -29,7 +29,7 @@ try{
       return {document:doc,focus(){},print(){window.printJobs.push(doc.body.textContent)}};
     };
   });
-  await page.goto("http://localhost:5173");
+  await page.goto(process.env.ERP_WEB || "http://localhost:5173");
   const button=name=>page.getByRole("button",{name,exact:true}).first();
   const nav=name=>page.locator("nav button").filter({hasText:name}).first().click();
   await page.fill("#email","test@example.invalid");

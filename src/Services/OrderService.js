@@ -1,13 +1,13 @@
-import axios from "axios";
+import api from "./api.js";
 
 export const latestOrders = async () => {
-    return await axios.get("http://localhost:8080/api/v1.0/orders/latest", {headers: {'Authorization': `Bearer ${localStorage.getItem('token')}`}});
+    return await api.get("/orders/latest");
 }
 
 export const createOrder = async (order) => {
-    return await axios.post("http://localhost:8080/api/v1.0/orders", order, {headers: {'Authorization': `Bearer ${localStorage.getItem('token')}`}});
+    return await api.post("/orders", order);
 }
 
 export const deleteOrder = async (id) => {
-    return await axios.post(`http://localhost:8080/api/v1.0/orders/delete/${id}`, {}, {headers: {'Authorization': `Bearer ${localStorage.getItem('token')}`}});
+    return await api.post(`/orders/delete/${id}`, {});
 }

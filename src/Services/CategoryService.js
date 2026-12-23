@@ -1,13 +1,13 @@
-import axios from "axios";
+import api from "./api.js";
 
 export const addCategory = async (category) => {
-    return await axios.post('http://localhost:8080/api/v1.0/admin/categories', category, {headers: {'Authorization': `Bearer ${localStorage.getItem('token')}`}});
+    return await api.post('/admin/categories', category);
 }
 
 export const deleteCategory = async (categoryId) => {
-    return await axios.post(`http://localhost:8080/api/v1.0/admin/categories/delete/${categoryId}`, {}, {headers: {'Authorization': `Bearer ${localStorage.getItem('token')}`}});
+    return await api.post(`/admin/categories/delete/${categoryId}`, {});
 }
 
 export const fetchCategories = async () => {
-    return await axios.get('http://localhost:8080/api/v1.0/categories', {headers: {'Authorization': `Bearer ${localStorage.getItem('token')}`}});
+    return await api.get('/categories');
 }

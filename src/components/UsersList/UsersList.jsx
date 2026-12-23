@@ -15,7 +15,7 @@ const UsersList = ({users, setUsers}) => {
             setUsers(prevUsers => prevUsers.filter(user => user.userId !== id));
             toast.success("User deleted");
         }catch (e) {
-            console.error(e);
+            console.error("Request failed", e.response?.status ?? e.name);
             toast.error("Unable to deleting user");
         }
     }

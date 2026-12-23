@@ -1,3 +1,4 @@
+import ApiImage from '../ApiImage.jsx'
 import {useContext, useState} from "react";
 import {AppContext} from "../../context/AppContext.jsx";
 import {deleteItem} from "../../Services/ItemService.js";
@@ -23,7 +24,7 @@ const ItemList = () => {
                 toast.error("Unable to delete item");
             }
         }catch(err) {
-            console.error(err);
+            console.error("Request failed", err.response?.status ?? err.name);
             toast.error("Unable to delete item");
         }
     }
@@ -51,7 +52,7 @@ const ItemList = () => {
                         <div className="card p-3 bg-dark item-card">
                             <div className="d-flex align-items-center">
                                 <div style={{marginRight: '15px'}}>
-                                    <img src={item.imgUrl} alt={item.name} className="item-image" />
+                                    <ApiImage src={item.imgUrl} alt={item.name} className="item-image" />
                                 </div>
                                 <div className="flex-grow-1">
                                     <h6 className="mb-1 text-white">{item.name}</h6>

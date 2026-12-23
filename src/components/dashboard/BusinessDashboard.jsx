@@ -1,3 +1,4 @@
+import ApiImage from '../ApiImage.jsx'
 import {useState,useEffect,useMemo,useId,createElement} from "react";
 import {CalendarDays,Wallet,FileText,ImageDown,ShoppingCart,ReceiptText,Box,Boxes,ChartNoAxesColumn,ArrowRight,ChevronRight,Zap,TriangleAlert,Users,ArrowUp,ArrowDown,Package,CalendarRange} from "lucide-react";
 import {aggregate,periods,rangeFor,inIndia,money,isLow} from "./dashboardData";
@@ -26,7 +27,7 @@ function Header({icon,title,subtitle,children}){
 function ProductImage({data}){
   const [failed,setFailed]=useState(false);
   const image=data.imageUrl||data.image;
-  return image&&!failed?<img src={image} alt="" onError={()=>setFailed(true)}/>:<Package size={19}/>;
+  return image&&!failed?<ApiImage src={image} alt="" onError={()=>setFailed(true)}/>:<Package size={19}/>;
 }
 function comparison(value,previous){
   if(!previous)return value?null:0;

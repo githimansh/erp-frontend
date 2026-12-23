@@ -34,7 +34,7 @@ const CartSummary = ({customerName, mobileNumber, setMobileNumber, setCustomerNa
     }
 
     const loadRazorpayScript = () => {
-        return new Promise((resolve, reject) => {
+        return new Promise((resolve) => {
             const script = document.createElement('script');
             script.src = "https://checkout.razorpay.com/v1/checkout.js";
             script.onload = () => resolve(true);
@@ -47,12 +47,16 @@ const CartSummary = ({customerName, mobileNumber, setMobileNumber, setCustomerNa
         try {
             await deleteOrder(orderId);
         } catch (error) {
-            console.error(error);
+            console.error("Request failed", error.response?.status ?? error.name);
             toast.error("Something went wrong");
         }
     }
 
     const completePayment = async (paymentMode) => {
+        if (paymentMode === 'upi' && !AppConstants.RAZORPAY_KEY_ID) {
+            toast.error('Online payments are unavailable. Please select cash.')
+            return
+        }
         if (!customerName || !mobileNumber) {
             toast.error("Please enter customer details");
             return;
@@ -88,7 +92,7 @@ const CartSummary = ({customerName, mobileNumber, setMobileNumber, setCustomerNa
                 }
 
                 //create razorpay order
-                const razorpayResponse = await createRazorpayOrder({amount: grandTotal, currency: 'INR'});
+                const razorpayResponse = await createRazorpayOrder({amount: grandTotal, currency: 'INR', orderId: savedData.orderId});
                 const options = {
                     key: AppConstants.RAZORPAY_KEY_ID,
                     amount: razorpayResponse.data.amount,
@@ -122,8 +126,8 @@ const CartSummary = ({customerName, mobileNumber, setMobileNumber, setCustomerNa
                 rzp.open();
             }
         }catch(error) {
-            console.error(error);
-            toast.error("Payment processing failed");
+            console.error("Request failed", error.response?.status ?? error.name);
+            toast.error(error.response?.status === 503 ? "Online payments are unavailable" : "Payment processing failed");
         } finally {
             setIsProcessing(false);
         }
@@ -152,7 +156,7 @@ const CartSummary = ({customerName, mobileNumber, setMobileNumber, setCustomerNa
                 toast.error("Payment processing failed");
             }
         } catch (error) {
-            console.error(error);
+            console.error("Request failed", error.response?.status ?? error.name);
             toast.error("Payment failed");
         }
     };

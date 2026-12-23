@@ -12,7 +12,7 @@ const Dashboard = () => {
                 const response = await fetchDashboardData();
                 setData(response.data);
             } catch (error) {
-                console.error(error);
+                console.error("Request failed", error.response?.status ?? error.name);
                 toast.error("Unable to view the data");
             } finally {
                 setLoading(false);

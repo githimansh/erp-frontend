@@ -1,9 +1,9 @@
-// Run from client after the isolated Maven fixture run and starting Vite.
+// Run via npm test against the built preview and synthetic report fixture.
 import {chromium} from "playwright-core";
 import {readFileSync} from "node:fs";
 import assert from "node:assert/strict";
 
-const fixture=JSON.parse(readFileSync("../target/browser-report.json"));
+const fixture=JSON.parse(readFileSync(process.env.ERP_FIXTURE || "target/browser-report.json"));
 const browser=await chromium.launch({channel:"chrome",headless:true});
 try{
   const page=await browser.newPage({viewport:{width:1242,height:604}});
@@ -19,7 +19,7 @@ try{
   const returns=rows.slice(0,6).filter((_,i)=>i%2===0).map(r=>({...fixture.returns[0],invoiceNo:r.invoiceNo,refundAmount:r.returnStatus==="Full"?r.grandTotal:500,dueApplied:r.dueAmount}));
   let calls=0,checkout;
   const products=[{id:"e9857b89-636f-4586-8817-b8a97e04696a",data:{name:"Tomato",stock:2,sellingPrice:20,gstRate:5,category:"Vegetables"}}];
-  await page.route("http://localhost:8080/**",async route=>{
+  await page.route((process.env.ERP_API || "http://localhost:8080") + "/**",async route=>{
     const path=new URL(route.request().url()).pathname;
     if(path.endsWith("/pos/invoices"))calls++;
     if(path.endsWith("/pos/checkout")&&route.request().method()==="POST")checkout=route.request().postDataJSON();
@@ -51,7 +51,7 @@ try{
       signature:"data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="120" height="42"><text x="5" y="30" font-size="22" font-style="italic" font-family="cursive">Sample</text></svg>')
     }));
   });
-  await page.goto("http://localhost:5173");
+  await page.goto(process.env.ERP_WEB || "http://localhost:5173");
   const button=name=>page.getByRole("button",{name,exact:true}).first();
   const nav=name=>page.locator("nav button").filter({hasText:name}).first().click();
   await page.fill("#email","test@example.invalid");
@@ -76,7 +76,7 @@ try{
   assert.notEqual(await body.first().locator("td b").first().evaluate(e=>getComputedStyle(e).color),await body.nth(1).locator("td b").first().evaluate(e=>getComputedStyle(e).color));
   await button("Invoice actions").click();
   assert.deepEqual(await page.locator(".pos-action-menu button").allTextContents(),["View","Return"]);
-  await page.screenshot({path:"../target/pos-desktop.png",fullPage:true});
+  await page.screenshot({path:"target/pos-desktop.png",fullPage:true});
   await page.locator(".pos-intro").click();
   assert.equal(await page.locator(".pos-action-menu").count(),0);
   await button("Next page").click();
@@ -118,7 +118,7 @@ try{
     await page.setViewportSize({width,height:860});
     await page.waitForTimeout(300);
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),"overflow "+width);
-    if(width===390||width===768)await page.screenshot({path:"../target/pos-"+width+".png"});
+    if(width===390||width===768)await page.screenshot({path:"target/pos-"+width+".png"});
     await button("Invoice actions").click();
     const box=await page.locator(".pos-action-menu").boundingBox();
     assert.ok(box.x>=0&&box.x+box.width<=width&&box.y>=0&&box.y+box.height<=860);
@@ -134,7 +134,7 @@ try{
   await add.waitFor();
   for(const width of [390,768,1242]){
     await page.setViewportSize({width,height:604});
-    await page.screenshot({path:"../target/create-"+width+".png",fullPage:true});
+    await page.screenshot({path:"target/create-"+width+".png",fullPage:true});
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   }
   const find=text=>page.getByPlaceholder(text,{exact:true});
@@ -176,10 +176,10 @@ try{
   assert.equal(checkout.paymentMethod,"BANK_TRANSFER");
   assert.equal(checkout.paidAmount,process.env.INVOICE_ONLY?19:18);
   await page.setViewportSize({width:1242,height:1100});
-  await page.locator(".is-sheet").screenshot({path:"../target/invoice-preview.png"});
+  await page.locator(".is-sheet").screenshot({path:"target/invoice-preview.png"});
   const pdf=page.waitForEvent("download",{timeout:10000});
   await button("Download Invoice").click();
-  await (await pdf).saveAs("../target/invoice-sample.pdf");
+  await (await pdf).saveAs("target/invoice-sample.pdf");
   await button("Print invoice").click();
   await page.waitForFunction(()=>window.printJobs.length>0,null,{timeout:4000});
   for(const format of ["80mm","58mm"]){

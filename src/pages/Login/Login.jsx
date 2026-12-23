@@ -33,8 +33,8 @@ const Login = () => {
                 navigate("/dashboard");
             }
         } catch (error) {
-            console.error(error);
-            toast.error("Email/Password Invalid");
+            const status = error.response?.status;
+            toast.error([401, 403].includes(status) ? "Email/Password Invalid" : "Sign in unavailable. Check the API connection.");
         } finally {
             setLoading(false);
         }
