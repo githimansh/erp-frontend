@@ -136,7 +136,13 @@ try{
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),String(width));
   }
   await page.setViewportSize({width:390,height:840});
-  if(await page.locator(".mobile-sidebar-backdrop").isVisible())await page.locator(".mobile-sidebar-backdrop").click({position:{x:380,y:300}});
+  // The media-query listener closes desktop navigation on the first mobile frame.
+  const backdrop = page.locator(".mobile-sidebar-backdrop")
+  await backdrop.waitFor({state:"detached"})
+  await page.locator(".mobile-sidebar-toggle").click()
+  await backdrop.waitFor({state:"visible"})
+  await backdrop.click({position:{x:380,y:300}})
+  await backdrop.waitFor({state:"detached"})
   await page.locator(".mobile-sidebar-toggle").click();
   page.once("dialog",d=>d.accept());
   await button("Logout").click();
